@@ -1,4 +1,6 @@
 QT       += core gui
+TARGET = image_filter
+TEMPLATE = app
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -25,16 +27,19 @@ qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
-# OpenCV配置（MinGW版，已修正格式）
+# Prefer CMake for a portable build. The qmake path uses pkg-config on Unix.
+unix {
+    CONFIG += link_pkgconfig
+    PKGCONFIG += opencv4
+}
+
 win32 {
-    # 1. 头文件路径（指向包含opencv2的include文件夹）
-    INCLUDEPATH += D:\OpenCV4.11_mingw_launch\include
+    OPENCV_DIR = $$(OPENCV_DIR)
+    OPENCV_WORLD_VERSION = $$(OPENCV_WORLD_VERSION)
+    isEmpty(OPENCV_DIR): error("Set OPENCV_DIR to an OpenCV MinGW installation")
+    isEmpty(OPENCV_WORLD_VERSION): error("Set OPENCV_WORLD_VERSION, for example 4110")
 
-    # 2. 库文件搜索路径（必须加 -L，指定库所在目录）
-    LIBS += -LD:\OpenCV4.11_mingw_launch\x64\mingw\lib
-    LIBS += -LD:\OpenCV4.11_mingw_launch\x64\mingw\bin
-
-    # 3. 链接具体库文件（用 -l 加库名，而非直接写路径）
-    # 注意：libopencv_world4110.dll.a 对应的库名是 opencv_world4110（去掉前缀lib和后缀.dll.a）
-    LIBS += -lopencv_world4110
+    INCLUDEPATH += "$${OPENCV_DIR}/include"
+    LIBS += -L"$${OPENCV_DIR}/x64/mingw/lib"
+    LIBS += -lopencv_world$${OPENCV_WORLD_VERSION}
 }

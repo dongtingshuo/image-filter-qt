@@ -1,6 +1,8 @@
 #include "main_window.h"
 #include <QtWidgets>
 
+#include <vector>
+
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     initUI();
     applyStyle();
@@ -59,6 +61,7 @@ void MainWindow::initUI() {
     paramSlider = new QSlider(Qt::Horizontal);
     paramSlider->setRange(1, 40);
     paramSlider->setValue(10);
+    paramSlider->setEnabled(false);
     ctrlLayout->addWidget(paramSlider);
     layout->addWidget(ctrlGroup);
 
@@ -72,11 +75,10 @@ void MainWindow::initUI() {
 }
 
 void MainWindow::updateProcess() {
-    if (srcMat.empty()) return;
-
     int mode = filterGroup->checkedId();
     int val = paramSlider->value();
     paramSlider->setEnabled(mode >= BLUR);
+    if (srcMat.empty()) return;
 
     switch(mode) {
     case ORIGINAL: dstMat = srcMat.clone(); break;
@@ -119,16 +121,24 @@ void MainWindow::updateProcess() {
 }
 
 void MainWindow::onOpenImage() {
-    QString path = QFileDialog::getOpenFileName(this, "载入图片", "", "Images (*.jpg *.png *.bmp)");
+    QString path = QFileDialog::getOpenFileName(
+        this,
+        "载入图片",
+        "",
+        "Images (*.jpg *.jpeg *.png *.bmp);;All files (*)");
     if (path.isEmpty()) return;
-    srcMat = cv::imread(path.toLocal8Bit().toStdString());
-    if (srcMat.empty()) return;
+    if (!loadImage(path, srcMat)) {
+        QMessageBox::warning(this, "载入图片", "无法读取所选图像。");
+        statusLabel->setText("状态: 图像加载失败");
+        return;
+    }
 
     srcScene->clear();
     QPixmap pix = QPixmap::fromImage(matToQImage(srcMat));
     srcScene->addPixmap(pix);
     srcView->fitInView(pix.rect(), Qt::KeepAspectRatio);
     updateProcess();
+    statusLabel->setText(QString("已载入: %1").arg(QFileInfo(path).fileName()));
 }
 
 void MainWindow::resizeEvent(QResizeEvent *event) {
@@ -139,14 +149,54 @@ void MainWindow::resizeEvent(QResizeEvent *event) {
 
 void MainWindow::onSaveImage() {
     if (dstMat.empty()) return;
-    QString path = QFileDialog::getSaveFileName(this, "导出图片", "processed.png", "*.png;;*.jpg");
-    if (!path.isEmpty()) cv::imwrite(path.toLocal8Bit().toStdString(), dstMat);
+    QString path = QFileDialog::getSaveFileName(
+        this,
+        "导出图片",
+        "processed.png",
+        "PNG image (*.png);;JPEG image (*.jpg *.jpeg)");
+    if (path.isEmpty()) return;
+
+    if (QFileInfo(path).suffix().isEmpty()) {
+        path += ".png";
+    }
+
+    if (saveImage(path, dstMat)) {
+        statusLabel->setText(QString("已保存: %1").arg(QFileInfo(path).fileName()));
+    } else {
+        QMessageBox::warning(this, "导出图片", "图像保存失败，请检查路径和文件格式。");
+        statusLabel->setText("状态: 图像保存失败");
+    }
 }
 
 QImage MainWindow::matToQImage(const cv::Mat& mat) {
-    if(mat.type() == CV_8UC3) return QImage(mat.data, mat.cols, mat.rows, mat.step, QImage::Format_RGB888).rgbSwapped();
-    if(mat.type() == CV_8UC1) return QImage(mat.data, mat.cols, mat.rows, mat.step, QImage::Format_Grayscale8);
+    if(mat.type() == CV_8UC3) return QImage(mat.data, mat.cols, mat.rows, mat.step, QImage::Format_RGB888).rgbSwapped().copy();
+    if(mat.type() == CV_8UC1) return QImage(mat.data, mat.cols, mat.rows, mat.step, QImage::Format_Grayscale8).copy();
     return QImage();
+}
+
+bool MainWindow::loadImage(const QString& path, cv::Mat& image) const {
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) return false;
+
+    const QByteArray bytes = file.readAll();
+    const std::vector<uchar> buffer(bytes.begin(), bytes.end());
+    image = cv::imdecode(buffer, cv::IMREAD_COLOR);
+    return !image.empty();
+}
+
+bool MainWindow::saveImage(const QString& path, const cv::Mat& image) const {
+    const QString suffix = QFileInfo(path).suffix().toLower();
+    const std::string extension = suffix == "jpeg" ? ".jpg" : "." + suffix.toStdString();
+    if (extension != ".png" && extension != ".jpg") return false;
+
+    std::vector<uchar> buffer;
+    if (!cv::imencode(extension, image, buffer)) return false;
+
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate)) return false;
+    return file.write(
+        reinterpret_cast<const char*>(buffer.data()),
+        static_cast<qint64>(buffer.size())) == static_cast<qint64>(buffer.size());
 }
 
 void MainWindow::applyStyle() {

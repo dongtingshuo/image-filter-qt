@@ -30,6 +30,8 @@ private:
     void initUI();
     void applyStyle();
     QImage matToQImage(const cv::Mat& mat);
+    bool loadImage(const QString& path, cv::Mat& image) const;
+    bool saveImage(const QString& path, const cv::Mat& image) const;
 
     enum FilterMode { ORIGINAL = 0, GRAY, INVERT, BLUR, EMBOSS, CARTOON };
 
