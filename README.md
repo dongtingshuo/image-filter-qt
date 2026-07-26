@@ -1,48 +1,97 @@
-# Image Filter (Qt) | 图像滤镜 (Qt)
+# Image Filter with Qt and OpenCV / Qt + OpenCV 图像滤镜
 
-EN: A Qt + OpenCV desktop app that previews common image filters side-by-side and lets you tune intensity with a slider.
+[English](#english) | [中文](#中文)
 
-ZH: 一个基于 Qt + OpenCV 的桌面图像处理应用，支持并排预览常见滤镜并通过滑块调节强度。
+A compact C++17 desktop application for side-by-side image-filter preview and export, built with Qt Widgets and OpenCV.
 
-## Screenshot | 示例
-![Example](assets/example.png)
+基于 C++17、Qt Widgets 与 OpenCV 的桌面图像滤镜应用，支持原图与处理结果并排预览和导出。
 
-## Features | 功能
-- Original, grayscale, invert, Gaussian blur, emboss, and cartoon filters | 原图、灰度、反色、高斯模糊、浮雕、卡通滤镜
-- Live preview with source/processed panels | 原图/处理后双面板实时预览
-- Adjustable filter intensity | 可调节滤镜强度
-- Load/save images (JPG/PNG/BMP) | 支持加载/保存 JPG/PNG/BMP
+![Image Filter application showing the original garden image beside the cartoon-filter result](assets/example.png)
 
-## Tech Stack | 技术栈
-- Qt Widgets (qmake) | Qt Widgets（qmake）
-- OpenCV
-- C++17
+## English
 
-## Build | 构建
-### Prerequisites | 依赖
-- Qt 6 (or Qt 5 with Widgets) | Qt 6（或 Qt 5 Widgets）
-- OpenCV 4
+### Features
 
-### Qt Creator
-1. Open `image-filter.pro` in Qt Creator. | 在 Qt Creator 中打开 `image-filter.pro`。
-2. Configure your kit (Qt + compiler). | 配置 Kit（Qt + 编译器）。
-3. Build and run. | 编译并运行。
+- Original, grayscale, invert, Gaussian blur, emboss, and cartoon modes.
+- Live intensity adjustment for parameterized filters.
+- Aspect-ratio-preserving source and output previews.
+- Unicode-safe image paths on macOS, Linux, and Windows.
+- PNG and JPEG export with explicit success/failure feedback.
 
-### qmake (CLI)
+### Requirements
+
+- CMake 3.16 or newer
+- C++17 compiler
+- Qt 5.15+ or Qt 6 with Widgets
+- OpenCV 4.x (`core`, `imgcodecs`, and `imgproc`)
+
+### Build with CMake (recommended)
+
+```bash
+cmake -S . -B build
+cmake --build build --parallel
+```
+
+Run `build/image_filter.app/Contents/MacOS/image_filter` on macOS, `build/image_filter` on Linux, or `build\image_filter.exe` on Windows. If Qt or OpenCV is outside the default search path, pass its prefix through `CMAKE_PREFIX_PATH`.
+
+### Build with qmake
+
+Unix builds use `pkg-config` to locate `opencv4`:
+
 ```bash
 qmake image-filter.pro
-make
+make -j4
 ```
 
-## Project Structure | 项目结构
-```
-include/        # headers | 头文件
-src/            # sources | 源码
-ui/             # Qt Designer files | 设计器文件
+For MinGW, set `OPENCV_DIR` and the digits used by the OpenCV world library before running qmake:
+
+```powershell
+$env:OPENCV_DIR = "D:\path\to\opencv"
+$env:OPENCV_WORLD_VERSION = "4110"
+qmake image-filter.pro
+mingw32-make
 ```
 
-## Notes | 备注
-- On Windows, update the OpenCV paths in `image-filter.pro` to match your local installation. | Windows 下请按本机安装路径修改 `image-filter.pro` 中的 OpenCV 路径。
+The `.ui` file is a retained Designer prototype; the current interface is created programmatically in `src/main_window.cpp`.
 
-## License | 许可
-MIT License. See LICENSE.
+## 中文
+
+### 功能
+
+- 原图、灰度、反色、高斯模糊、浮雕和卡通滤镜。
+- 对参数化滤镜实时调节强度。
+- 原图与结果按宽高比自适应预览。
+- 在 macOS、Linux 和 Windows 上安全处理 Unicode 文件路径。
+- 导出 PNG/JPEG，并明确提示成功或失败。
+
+### 环境与构建
+
+- CMake 3.16 或更高版本
+- 支持 C++17 的编译器
+- Qt 5.15+ 或 Qt 6（Widgets）
+- OpenCV 4.x（`core`、`imgcodecs`、`imgproc`）
+
+```bash
+cmake -S . -B build
+cmake --build build --parallel
+```
+
+若 Qt 或 OpenCV 不在默认搜索路径中，请通过 `CMAKE_PREFIX_PATH` 传入安装前缀。qmake 构建方式和 MinGW 环境变量示例见上方英文部分。
+
+### 项目结构
+
+```text
+include/          主窗口声明
+src/              程序入口与界面/滤镜实现
+ui/               保留的 Qt Designer 原型
+assets/           原创测试图与真实界面截图
+CMakeLists.txt    推荐的跨平台构建入口
+image-filter.pro  兼容 qmake 的构建入口
+```
+
+## License / 许可
+
+MIT. See [LICENSE](LICENSE). The sample image is original synthetic media
+created for this repository; its prompt and screenshot provenance are recorded
+in [ASSETS.md](ASSETS.md). / 本项目采用 MIT 许可。示例图为本仓库原创合成媒体，
+提示词与真实截图来源记录见 [ASSETS.md](ASSETS.md)。

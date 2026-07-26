@@ -1,0 +1,33 @@
+name: Bug report / 缺陷报告
+description: Report a reproducible filter, file-I/O, or UI problem.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Environment / 环境
+      description: OS, architecture, Qt, OpenCV, compiler, and revision.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction / 复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result / 预期与实际结果
+    validations:
+      required: true
+  - type: dropdown
+    id: reproducible
+    attributes:
+      label: Reproducible with a non-sensitive image? / 可否使用非敏感图片复现？
+      options:
+        - "Yes / 是"
+        - "No / 否"
+    validations:
+      required: true
