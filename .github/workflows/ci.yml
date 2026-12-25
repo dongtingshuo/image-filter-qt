@@ -23,3 +23,13 @@ jobs:
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
       - name: Build
         run: cmake --build build --parallel
+      - name: Headless startup smoke test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          status=0
+          timeout --kill-after=3s 5s ./build/image_filter || status=$?
+          if [ "$status" -ne 124 ]; then
+            echo "Image Filter exited unexpectedly (status $status)"
+            exit 1
+          fi
