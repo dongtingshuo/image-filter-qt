@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/ci.yml)
 [![Docs](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/docs.yml)
-[![HF publish](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/publish-hf-space.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/publish-hf-space.yml)
+[![CD HF Space](https://img.shields.io/github/actions/workflow/status/dongtingshuo/image-filter-qt/publish-hf-space.yml?branch=main&event=push&label=CD%20HF%20Space)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/publish-hf-space.yml)
 [![Language: C++17](https://img.shields.io/badge/language-C%2B%2B17-315b4a.svg)](CMakeLists.txt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-315b4a.svg)](LICENSE)
 [![Framework: Qt](https://img.shields.io/badge/framework-Qt-41CD52.svg)](CMakeLists.txt)
