@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { applyFilter } from '../filters.js';
 
 const sourceBytes = [30, 100, 200, 255, 200, 70, 20, 128, 88, 99, 55, 201, 255, 0, 150, 255];
@@ -127,4 +128,24 @@ test('healthy worker results are retained and stale slider results are ignored',
   reply(jobs[1]);
   await waitForResult(elements);
   assert.deepEqual(Array.from(elements.result.rendered.data), expected('cartoon', 8));
+});
+
+test('the private iframe can run its single standalone script without requesting a worker', async () => {
+  const entry = await readFile(new URL('../app.js', import.meta.url), 'utf-8');
+  assert.doesNotMatch(entry, /^\s*import\s+.*from\s+/m);
+  let attempts = 0;
+  const { elements } = mockPage(class {
+    constructor() { attempts++; throw new Error('iframe workers are denied'); }
+  });
+  globalThis.window = { self: {}, top: {} };
+  try {
+    await readApp();
+    await waitForResult(elements);
+    elements.mode.value = 'emboss'; elements.mode.onchange();
+    await waitForResult(elements);
+    assert.equal(attempts, 0);
+    assert.deepEqual(Array.from(elements.result.rendered.data), expected('emboss'));
+  } finally {
+    delete globalThis.window;
+  }
 });
