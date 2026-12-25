@@ -10,6 +10,13 @@
 [![Image Filter Studio](https://img.shields.io/badge/Hugging%20Face-Image%20Filter%20Studio-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/spaces/TingshuoDong/image-filter-studio)
 [![CMake build](https://img.shields.io/badge/CMake-build-064F8C?logo=cmake&logoColor=white)](CMakeLists.txt)
 
+[![Desktop](https://img.shields.io/badge/Desktop-Qt%20Widgets-41CD52?style=flat)](CMakeLists.txt)
+[![CI runner](https://img.shields.io/badge/CI%20runner-Linux-334155?style=flat)](.github/workflows/ci.yml)
+[![Smoke test](https://img.shields.io/badge/Smoke%20test-Headless%20Qt-334155?style=flat)](.github/workflows/ci.yml)
+[![Build](https://img.shields.io/badge/Build-Ninja-334155?style=flat)](.github/workflows/ci.yml)
+[![Web demo](https://img.shields.io/badge/Web%20demo-Canvas%20%2F%20JavaScript-F7DF1E?style=flat)](https://huggingface.co/spaces/TingshuoDong/image-filter-studio)
+![Export](https://img.shields.io/badge/Export-PNG%20%2F%20JPEG-334155?style=flat)
+
 HF CD publishes the [public static Space](https://huggingface.co/spaces/TingshuoDong/image-filter-studio) and verifies the uploaded files by a fresh download. / HF CD 自动发布公开静态演示并回下载校验。
 
 [English](#english) | [中文](#中文)
