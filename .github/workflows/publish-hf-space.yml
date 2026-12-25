@@ -60,6 +60,7 @@ jobs:
           node --check hf-stage/app.js
           node --check hf-stage/filters.js
           node --check hf-stage/worker.js
+          node --test hf-space/tests/app.test.mjs
           test -f hf-stage/README.md
 
       - name: Install supported Hugging Face CLI
