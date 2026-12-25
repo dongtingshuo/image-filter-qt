@@ -1,14 +1,16 @@
 # Image Filter with Qt and OpenCV / Qt + OpenCV 图像滤镜
 
-[![CI](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/ci.yml/badge.svg)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/ci.yml)
-[![Docs](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/docs.yml/badge.svg)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/docs.yml)
-[![HF publish](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/publish-hf-space.yml/badge.svg)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/publish-hf-space.yml)
+[![CI](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/ci.yml)
+[![Docs](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/docs.yml)
+[![HF publish](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/publish-hf-space.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/publish-hf-space.yml)
 [![Language: C++17](https://img.shields.io/badge/language-C%2B%2B17-315b4a.svg)](CMakeLists.txt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-315b4a.svg)](LICENSE)
 [![Framework: Qt](https://img.shields.io/badge/framework-Qt-41CD52.svg)](CMakeLists.txt)
 [![Library: OpenCV](https://img.shields.io/badge/library-OpenCV-5C3EE8.svg)](CMakeLists.txt)
+[![Image Filter Studio](https://img.shields.io/badge/Hugging%20Face-Image%20Filter%20Studio-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/spaces/TingshuoDong/image-filter-studio)
+[![CMake build](https://img.shields.io/badge/CMake-build-064F8C?logo=cmake&logoColor=white)](CMakeLists.txt)
 
-HF deployment / HF 发布：待审核与启用；the Space is not yet published by this workflow.
+HF CD publishes the [public static Space](https://huggingface.co/spaces/TingshuoDong/image-filter-studio) and verifies the uploaded files by a fresh download. / HF CD 自动发布公开静态演示并回下载校验。
 
 [English](#english) | [中文](#中文)
 
