@@ -1,5 +1,15 @@
 # Image Filter with Qt and OpenCV / Qt + OpenCV 图像滤镜
 
+[![CI](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/ci.yml/badge.svg)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/ci.yml)
+[![Docs](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/docs.yml/badge.svg)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/docs.yml)
+[![HF publish](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/publish-hf-space.yml/badge.svg)](https://github.com/dongtingshuo/image-filter-qt/actions/workflows/publish-hf-space.yml)
+[![Language: C++17](https://img.shields.io/badge/language-C%2B%2B17-315b4a.svg)](CMakeLists.txt)
+[![License: MIT](https://img.shields.io/badge/license-MIT-315b4a.svg)](LICENSE)
+[![Framework: Qt](https://img.shields.io/badge/framework-Qt-41CD52.svg)](CMakeLists.txt)
+[![Library: OpenCV](https://img.shields.io/badge/library-OpenCV-5C3EE8.svg)](CMakeLists.txt)
+
+HF deployment / HF 发布：待审核与启用；the Space is not yet published by this workflow.
+
 [English](#english) | [中文](#中文)
 
 A compact C++17 desktop application for side-by-side image-filter preview and export, built with Qt Widgets and OpenCV.
@@ -99,3 +109,5 @@ in [ASSETS.md](ASSETS.md). / 本项目采用 MIT 许可。示例图为本仓库�
 ## Hugging Face publishing / 自动发布
 
 See [Publishing guide / 发布说明](HF-PUBLISH.md) for the reviewed artifact and demo publication workflow.
+
+[Documentation source / 文档统一来源](docs/DOCUMENTATION_SOURCE.md)

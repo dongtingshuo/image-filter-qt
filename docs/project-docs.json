@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "values": {
+    "title": "Image Filter with Qt and OpenCV / Qt + OpenCV 图像滤镜",
+    "summary_en": "A compact C++17 desktop application for side-by-side image-filter preview and export, built with Qt Widgets and OpenCV.",
+    "summary_zh": "基于 C++17、Qt Widgets 与 OpenCV 的桌面图像滤镜应用，支持原图与处理结果并排预览和导出。",
+    "filter_modes": "Original, grayscale, invert, Gaussian blur, emboss, and cartoon modes.",
+    "space_title": "Image Filter Studio",
+    "short_description": "Live image filters with side-by-side preview"
+  },
+  "outputs": [
+    {
+      "template": "docs/readme-templates/github.README.md.in",
+      "output": "README.md"
+    },
+    {
+      "template": "docs/readme-templates/hf.space.md.in",
+      "output": "hf-space/README.md"
+    }
+  ]
+}

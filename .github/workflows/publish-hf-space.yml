@@ -7,6 +7,9 @@ on:
     branches: [main]
     paths:
       - 'hf-space/**'
+      - 'docs/project-docs.json'
+      - 'docs/readme-templates/**'
+      - 'scripts/render_project_docs.py'
       - '.github/workflows/publish-hf-space.yml'
 
 permissions:
@@ -33,6 +36,7 @@ jobs:
           python-version: '3.12'
       - name: Validate and stage exact files
         run: |
+          python scripts/render_project_docs.py
           mkdir -p hf-stage
           test -f hf-space/README.md && test ! -L hf-space/README.md
           cp hf-space/README.md hf-stage/README.md
