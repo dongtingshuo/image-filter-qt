@@ -95,3 +95,7 @@ MIT. See [LICENSE](LICENSE). The sample image is original synthetic media
 created for this repository; its prompt and screenshot provenance are recorded
 in [ASSETS.md](ASSETS.md). / 本项目采用 MIT 许可。示例图为本仓库原创合成媒体，
 提示词与真实截图来源记录见 [ASSETS.md](ASSETS.md)。
+
+## Hugging Face publishing / 自动发布
+
+See [Publishing guide / 发布说明](HF-PUBLISH.md) for the reviewed artifact and demo publication workflow.
